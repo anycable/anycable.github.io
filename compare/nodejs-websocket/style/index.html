@@ -92,7 +92,7 @@
             "name": "Managed AnyCable",
             "price": "0",
             "priceCurrency": "USD",
-            "description": "Free for 1 instance (about 2,000 connections), no SLA. Run and upgraded for you."
+            "description": "Free for two cables, each taking up to 2,000 concurrent connections, no SLA. Run and upgraded for you."
           },
           {
             "@type": "Offer",
@@ -100,7 +100,7 @@
             "price": "1490",
             "priceCurrency": "USD",
             "priceValidUntil": "2027-12-31",
-            "description": "$1,490 per year or $149 per month. Self-hosted, up to 5 production instances, unlimited connections. Cluster mode, binary compression, long-polling fallback, adaptive scaling, dedicated support."
+            "description": "$1,490 per year or $149 per month. Self-hosted, up to 5 production instances, unlimited connections. Cluster mode, binary compression, long-polling fallback, adaptive scaling, Slack support, usually within 48 hours."
           },
           {
             "@type": "Offer",
@@ -108,7 +108,7 @@
             "price": "4900",
             "priceCurrency": "USD",
             "priceValidUntil": "2027-12-31",
-            "description": "$4,900 per year or $490 per month. Self-hosted, up to 20 production instances, unlimited connections."
+            "description": "$4,900 per year or $490 per month. Self-hosted, up to 20 production instances, unlimited connections, Slack support, usually within 48 hours."
           },
           {
             "@type": "Offer",
@@ -116,7 +116,7 @@
             "price": "9000",
             "priceCurrency": "USD",
             "priceValidUntil": "2027-12-31",
-            "description": "From $9,000 per year. More than 20 production instances, priority support, 48-hour response on critical issues."
+            "description": "From $9,000 per year. More than 20 production instances, priority support, guaranteed 48-hour response on critical issues."
           },
           {
             "@type": "Offer",
@@ -143,7 +143,7 @@
             "name": "What is AnyCable?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "AnyCable is an open-source WebSocket server written in Go with built-in delivery guarantees, presence tracking, and message ordering. It works with any backend — Ruby on Rails, Laravel, Node.js/TypeScript, Python/FastAPI, or any language that can make HTTP requests — via its pub/sub HTTP API. AnyCable handles 10,000+ concurrent connections per server and has been in production since 2017, powering 50+ companies including Doximity, CoinGecko, Jobber, and Circle."
+              "text": "AnyCable is an open-source WebSocket server written in Go with built-in delivery guarantees, presence tracking, and message ordering. It works with any backend that can make HTTP requests, including Ruby on Rails, Laravel, Node.js/TypeScript and Python/FastAPI, through its pub/sub HTTP API. AnyCable handles 10,000+ concurrent connections per server and has been in production since 2017, powering 50+ companies including Doximity, CoinGecko, Jobber, and Circle."
             }
           },
           {
@@ -151,7 +151,7 @@
             "name": "How much does AnyCable cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "AnyCable open source is free. Managed AnyCable is free for 1 instance (about 2,000 connections). AnyCable Pro is self-hosted with unlimited connections and priced by production instance: $1,490 per year (or $149 per month) for up to 5 instances, $4,900 per year (or $490 per month) for up to 20, and from $9,000 per year beyond that. Enterprise, with source access, has custom pricing. Staging and development instances are free, and there is a free 2-month trial. Consulting is available at $200 per hour."
+              "text": "AnyCable open source is free. Managed AnyCable is free for two cables, each taking up to 2,000 concurrent connections. AnyCable Pro is self-hosted with unlimited connections and priced by production instance: $1,490 per year (or $149 per month) for up to 5 instances, $4,900 per year (or $490 per month) for up to 20, and from $9,000 per year beyond that. Enterprise, with source access, has custom pricing. Staging and development instances are free, and there is a free 2-month trial. Consulting is available at $200 per hour."
             }
           },
           {
@@ -159,7 +159,7 @@
             "name": "Does AnyCable work with Python, Laravel, or Node.js?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. AnyCable works with any backend language. For Rails, it's a drop-in Action Cable replacement. For Laravel, there's a native SDK with broadcasting and channels. For Python/FastAPI, Node.js, or any other backend, you broadcast messages via AnyCable's HTTP pub/sub API — a simple HTTP POST from your application delivers messages to all connected WebSocket clients with ordering and delivery guarantees."
+              "text": "Yes. AnyCable works with any backend language. For Rails, it's a drop-in Action Cable replacement. For Laravel, there's a native SDK with broadcasting and channels. For Python/FastAPI, Node.js, or any other backend, you broadcast messages via AnyCable's HTTP pub/sub API: a simple HTTP POST from your application delivers messages to all connected WebSocket clients with ordering and delivery guarantees."
             }
           },
           {
@@ -167,7 +167,7 @@
             "name": "Is AnyCable HIPAA compliant?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. AnyCable Pro and open source run on your infrastructure — real-time data never leaves your servers. This makes AnyCable compliant with HIPAA, SOC2, and other data sovereignty requirements. Nine healthcare companies use AnyCable in production, including Doximity (professional network for 80% of US physicians), Healthie, and Headway ($2.3B valuation)."
+              "text": "Yes. AnyCable Pro and open source run on your infrastructure, so real-time data never leaves your servers, and AnyCable fits inside an existing HIPAA or SOC 2 boundary. Eight healthcare companies use AnyCable in production, including Doximity (professional network for 80% of US physicians), Healthie, and Headway ($2.3B valuation)."
             }
           },
           {
@@ -175,7 +175,7 @@
             "name": "How is AnyCable different from Socket.io?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Socket.io is a JavaScript library that provides WebSocket transport — you build reliability, presence, and authentication yourself. AnyCable is a standalone server with delivery guarantees, presence tracking, message ordering, and authentication built in. AnyCable works with any backend (not just Node.js), and because it's a separate process, WebSocket connections survive application deploys."
+              "text": "Socket.io is a JavaScript library that provides WebSocket transport; you build reliability, presence, and authentication yourself. AnyCable is a standalone server with delivery guarantees, presence tracking, message ordering, and authentication built in. AnyCable works with any backend, Node.js included, and because it's a separate process, WebSocket connections survive application deploys."
             }
           },
           {
@@ -183,14 +183,14 @@
             "name": "How is AnyCable different from Pusher or Ably?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pusher and Ably are managed services that route your data through third-party servers — a problem for HIPAA and SOC2 compliance. Their pricing grows linearly with connections. AnyCable runs on your infrastructure (or use Managed AnyCable), prices Pro by server instance with unlimited connections (from $1,490/year), and provides native SDKs for Rails and Laravel rather than generic client libraries."
+              "text": "Pusher and Ably are managed services that route your data through third-party servers, which is a problem for HIPAA and SOC 2 compliance, and their pricing grows with connections and messages. AnyCable runs on your infrastructure (or use Managed AnyCable), prices Pro by production instance with unlimited connections (from $1,490/year), and provides native SDKs for Rails and Laravel."
             }
           }
         ]
       }
     </script>
     
-    <link rel="stylesheet" href="/assets/index-90ee53fa.css">
+    <link rel="stylesheet" href="/assets/index-bff733e9.css">
   </head>
   <body>
     <div class="page">
@@ -212,9 +212,19 @@
       <path fill-rule="evenodd" clip-rule="evenodd" d="M12.0091 1C5.92135 1 1 5.95763 1 12.0909C1 16.9936 4.15328 21.1435 8.52772 22.6124C9.07463 22.7228 9.27497 22.3737 9.27497 22.0801C9.27497 21.823 9.25694 20.9416 9.25694 20.0233C6.19447 20.6845 5.55674 18.7012 5.55674 18.7012C5.06458 17.4159 4.33536 17.0855 4.33536 17.0855C3.33302 16.4061 4.40837 16.4061 4.40837 16.4061C5.52024 16.4795 6.10366 17.5445 6.10366 17.5445C7.08775 19.2337 8.67352 18.7564 9.31147 18.4626C9.40251 17.7464 9.69434 17.2507 10.0042 16.9753C7.56165 16.7182 4.9918 15.7634 4.9918 11.5032C4.9918 10.2913 5.42897 9.29976 6.12169 8.52862C6.01239 8.25324 5.62953 7.11457 6.2312 5.59054C6.2312 5.59054 7.16076 5.29669 9.25671 6.729C10.1541 6.48622 11.0795 6.36272 12.0091 6.36168C12.9387 6.36168 13.8862 6.49035 14.7613 6.729C16.8574 5.29669 17.787 5.59054 17.787 5.59054C18.3887 7.11457 18.0056 8.25324 17.8963 8.52862C18.6073 9.29976 19.0264 10.2913 19.0264 11.5032C19.0264 15.7634 16.4565 16.6997 13.9958 16.9753C14.3969 17.3241 14.743 17.9851 14.743 19.0318C14.743 20.5191 14.725 21.7128 14.725 22.0799C14.725 22.3737 14.9255 22.7228 15.4722 22.6126C19.8467 21.1433 23 16.9936 23 12.0909C23.018 5.95763 18.0786 1 12.0091 1Z" fill="currentColor"/>
       </svg>
       
-              <span class='header__stars__count' id="gh-stars-counter">1.9K</span>
+              <span class='header__stars__count' id="gh-stars-counter">2.4K</span>
             </a>
-            <a href="https://plus.anycable.io/pro" target="_blank" class="button plausible-event-name=Signup plausible-event-location=header" data-ph-capture-attribute-link-id='go-pro'>Sign up</a>
+            <a href="https://plus.anycable.io" target="_blank" class="button plausible-event-name=Signup plausible-event-location=header plausible-event-plan=managed" data-ph-capture-attribute-link-id="start-managed-header">Sign up</a>
+            <details class='header__menu'>
+              <summary class='header__menu-button' aria-label='Menu'><span class='header__menu-icon' aria-hidden='true'></span></summary>
+              <div class='header__menu-panel'>
+                <a href="/#features" class="header__menu-link plausible-event-name=Navigation plausible-event-link=menu-features" data-ph-capture-attribute-link-id="menu-features">Features</a>
+                <a href="/#customers" class="header__menu-link plausible-event-name=Navigation plausible-event-link=menu-customers" data-ph-capture-attribute-link-id="menu-customers">Customers</a>
+                <a href="/#pricing" class="header__menu-link plausible-event-name=Navigation plausible-event-link=menu-pricing" data-ph-capture-attribute-link-id="menu-pricing">Pricing</a>
+                <a href="https://docs.anycable.io" target="_blank" class="header__menu-link plausible-event-name=Navigation plausible-event-link=menu-docs" data-ph-capture-attribute-link-id="menu-docs">Docs</a>
+                <a href="/#resources" class="header__menu-link plausible-event-name=Navigation plausible-event-link=menu-resources" data-ph-capture-attribute-link-id="menu-resources">Resources</a>
+              </div>
+            </details>
           </div>
         </nav>
       </header>
