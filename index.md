@@ -248,8 +248,8 @@ Yearly 2 months free Monthly
 
 -   Startup Up to 5 production instances, Slack support, usually within 48h $1,490/yr $149/mo [Start free trial](https://plus.anycable.io/pro)
 -   Business Up to 20 production instances, Slack support, usually within 48h $4,900/yr $490/mo [Start free trial](https://plus.anycable.io/pro)
--   Scale 20+ instances, priority support, guaranteed 48h response on critical issues from $9,000/yr [Start free trial](https://plus.anycable.io/pro)
--   Enterprise Source access and customization, guaranteed 48h response on critical issues Custom [Book a call](https://cal.com/team/evilmartians/exploration?notes=We%27re%20interested%20in%20AnyCable%20Pro%20Enterprise.%20) [or email us](mailto:anycable@evilmartians.com?subject=AnyCable%20Pro%20Enterprise)
+-   Scale 20+ instances, priority support, 48h response target on critical issues from $9,000/yr [Start free trial](https://plus.anycable.io/pro)
+-   Enterprise Source access and customization, 48h response target on critical issues Custom [Book a call](https://cal.com/team/evilmartians/exploration?notes=We%27re%20interested%20in%20AnyCable%20Pro%20Enterprise.%20) [or email us](mailto:anycable@evilmartians.com?subject=AnyCable%20Pro%20Enterprise)
 
 Step 2b, or stay managed
 
@@ -333,7 +333,7 @@ By invoice, yearly in advance, under an order form we sign together. They renew 
 
 What are the limits on Managed AnyCable?
 
-Managed AnyCable is free for two cables, each taking up to 2,000 concurrent connections, with no SLA. When you need more, move to self-hosted Pro; its Scale and Enterprise tiers include a 48h response on critical issues.
+Managed AnyCable is free for two cables, each taking up to 2,000 concurrent connections, with no SLA. When you need more, move to self-hosted Pro; its Scale and Enterprise tiers include a 48h response target on critical issues.
 
 [Getting started with Rails](https://docs.anycable.io/rails/getting_started) [Using with Laravel](https://docs.anycable.io/guides/laravel) [Using with JavaScript](https://docs.anycable.io/guides/serverless) [Using with Hotwire](https://docs.anycable.io/guides/hotwire) [Using with FastAPI](https://docs.anycable.io/guides/python) [All docs](https://docs.anycable.io/)
 
