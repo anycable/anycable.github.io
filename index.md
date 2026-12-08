@@ -220,7 +220,7 @@ Step 1
 
 ### Start free on Managed AnyCable
 
-We run, upgrade and support AnyCable for you. Nothing to deploy. Formerly AnyCable+, at plus.anycable.io.
+We run, upgrade and support AnyCable for you. Nothing to deploy. Runs on AnyCable+, our platform at plus.anycable.io.
 
 -   A cable is one hosted AnyCable server with its own WebSocket URL
 -   Built on the AnyCable Pro server
