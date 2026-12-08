@@ -1,8 +1,8 @@
 # List of Open Source Software Dependencies and Licences
 
-This file includes acknowledgments for the third‐parties whose software has been used in permissible forms with the imgproxy software. The information below lists the third party software and the license that applies for that software.
+This file includes acknowledgments for the third‐parties whose software has been used in permissible forms with the AnyCable Pro software. The information below lists the third party software and the license that applies for that software.
 
-The licenses that apply to these third-party resources are provided beneath the table in text. Please be aware that when using imgproxy, these third-party resources are under the protection of their respective license.
+The licenses that apply to these third-party resources are provided below. Please be aware that when using AnyCable Pro, these third-party resources are under the protection of their respective license.
 
 * * *
 
