@@ -68,7 +68,7 @@ uWS bare wire
 
 [Load test →](https://anycable.io/compare/nodejs-websocket/#headroom)
 
-**AnyCable delivers 100% under jitter, holds connections across app deploys, leads broadcast throughput at scale (10× lower p99 than uWS under parallel publishers), and saves 2.5× RAM vs Socket.io.** Latency stays in line with the alternatives (3 ms p50, 11 ms p99 at 10K subs).
+**AnyCable delivers 100% under jitter, holds connections across app deploys, leads broadcast throughput at scale (10× lower p99 than uWS under parallel publishers), and AnyCable Pro uses 2.9× less RAM per connection than Socket.io.** Latency stays in line with the alternatives (3 ms p50, 11 ms p99 at 10K subs).
 
 Your TS/JS application doesn't want to sit still: it needs WebSockets for all sorts of real-time messaging, streaming from LLMs, and collaborative features. What to choose? We benchmarked Socket.io, uWebSockets, and AnyCable across three rubrics: latency + throughput, reliability, and scalability. If we want to dance, let's dance smoothly.
 
@@ -161,8 +161,8 @@ await fetch('http://anycable:8080/_broadcast', {
 });
 
 // Trade-off: commercial license; in return you get
-// the embedded broker, lower per-conn memory, and
-// horizontal scale with shared replay state.
+// lower per-conn memory and a cluster backed by
+// Redis or Valkey, with shared history and presence.
 ```
 
 ## Note on architecture
@@ -175,7 +175,7 @@ Production realtime needs the WS server as a standalone service, not embedded in
 
 Embedded mode vs standalone service. Embedded leads to WS freeze every time main app deploys.
 
-**What happens when an in-process WS layer restarts.** Same Socket.io / +CSR / uWS server on the same 32 GB / 8 vCPU box used for the other tests, scaled from 5K to 25K idle clients, then a real `railway redeploy` on the app. “Recovery” is wall-clock until 95% reconnected; we cap each run at 10 minutes. AnyCable runs the WS layer as a separate Go binary, so the app deploy never touches it. [Methodology](https://github.com/anycable/nodejs-websocket-bench#avalanche) · [thundering-herd reading](https://evilmartians.com/chronicles/connection-avalanche-safety-tips-and-prepping-for-realtime-applications).
+**What happens when an in-process WS layer restarts.** Same Socket.io / +CSR / uWS server on the same 32 GB / 8 vCPU box used for the other tests, scaled from 5K to 25K idle clients, then a real `railway redeploy` on the app. “Recovery” is wall-clock until 95% reconnected; we cap each run at 10 minutes. AnyCable runs the WS layer as a separate Go binary, so the app deploy never touches it. [Methodology](https://github.com/anycable/nodejs-websocket-bench/blob/main/docs/methodology.md#avalanche-test) · [thundering-herd reading](https://evilmartians.com/chronicles/connection-avalanche-safety-tips-and-prepping-for-realtime-applications).
 
 Recovery degrades for Socket.io as connection count climbs: at 15K only three quarters reconnect within 10 min; at 25K just one fifth. uWS's C++ engine absorbs the storm cleanly (2.3 s at 10K, 8.8 s at 20K, both 100%). AnyCable doesn't restart, so there's nothing to recover from.
 
@@ -240,13 +240,13 @@ Socket.io rooms saturates and loses ~40% of whispers because every one goes back
 | AnyCable OSS | Native | **100%** | **2 ms** | **13 ms** |
 | AnyCable Pro | Native | **100%** | **2 ms** | **13 ms** |
 
-1K clients in 10 rooms (100 peers/room), 2 Hz whispers for 30 s. Each whisper fans to 99 peers; each client receives ~200 msgs/sec. uWS, AnyCable OSS, and AnyCable Pro were re-measured at 40 shards × 25 cables so the bench-runner's Node event loop wasn't the bottleneck (single-shard measured the test driver's library overhead at high receive rates, not the broker). Socket.io's row stays at the single-shard number; its limit is server-side rooms emit, not driver-side, and the multi-shard re-test confirms saturation in the same 25–50% range. [Methodology](https://github.com/anycable/nodejs-websocket-bench#whispers).
+1K clients in 10 rooms (100 peers/room), 2 Hz whispers for 30 s. Each whisper fans to 99 peers; each client receives ~200 msgs/sec. uWS, AnyCable OSS, and AnyCable Pro were re-measured at 40 shards × 25 cables so the bench-runner's Node event loop wasn't the bottleneck (single-shard measured the test driver's library overhead at high receive rates, not the broker). Socket.io's row stays at the single-shard number; its limit is server-side rooms emit, not driver-side, and the multi-shard re-test confirms saturation in the same 25–50% range. [Bench source](https://github.com/anycable/nodejs-websocket-bench/blob/main/backend/src/lib/whispers-runner.ts).
 
 ## How reliable is delivery?
 
 Your users aren't always on a high-speed fiber network. Micro disruptions are mostly invisible to HTTP, but they're the deal-breaker for realtime: a missed beat in the music. Two things decide how it feels: **how often messages are lost** and **how long the recovery window drags**. Both come down to whether the protocol carries *replay state*.
 
-Default Socket.io is [at-most-once](https://socket.io/docs/v4/delivery-guarantees); so is uWS. [CSR](https://socket.io/docs/v4/connection-state-recovery) adds replay (opt-in, marked “experimental,” adapter constraints). AnyCable ships [reliable streams](https://docs.anycable.io/anycable-go/reliable_streams) by default: per-stream history, epoch + offset, restart-survivable with NATS or Redis. Under WiFi jitter (~2 s TCP drops every ~15 s) at 10K subscribers, both replay protocols deliver 100%. At-most-once protocols lose what landed during each offline window: about 15% of broadcasts for default Socket.io, 13% for uWS.
+Default Socket.io is [at-most-once](https://socket.io/docs/v4/delivery-guarantees); so is uWS. [CSR](https://socket.io/docs/v4/connection-state-recovery) adds replay (opt-in, marked “experimental,” adapter constraints). AnyCable ships [reliable streams](https://docs.anycable.io/anycable-go/reliable_streams) by default: per-stream history, epoch + offset, restart-survivable with NATS (or Redis on Pro). Under WiFi jitter (~2 s TCP drops every ~15 s) at 10K subscribers, both replay protocols deliver 100%. At-most-once protocols lose what landed during each offline window: about 15% of broadcasts for default Socket.io, 13% for uWS.
 
 Replay protocols (CSR, AnyCable) deliver 100% under jitter. At-most-once protocols (default Socket.io, uWS) lose the broadcasts that landed during each offline window.
 
@@ -258,7 +258,7 @@ Replay protocols (CSR, AnyCable) deliver 100% under jitter. At-most-once protoco
 | AnyCable OSS | **100%** | 0 | 4.10 s | 6.14 s |
 | AnyCable Pro | **100%** | 0 | 4.10 s | 6.15 s |
 
-10K clients, 120 broadcasts, each client TCP-drops every ~15 s, ~2 s offline per event (set by each client library’s reconnect backoff; default Socket.io is floored to match via `MIN_OFFLINE_MS`). 1.2M expected deliveries. CSR resumes 99.7% of disconnects cleanly via its pid + offset protocol; AnyCable replays per-stream history on every reconnect. CSR’s tail is slightly shorter at p99 in this in-memory setup; AnyCable’s edge is elsewhere (deploy resilience, horizontal scaling, memory efficiency, native whispers). [Methodology](https://github.com/anycable/nodejs-websocket-bench#jitter).
+10K clients, 120 broadcasts, each client TCP-drops every ~15 s, ~2 s offline per event (set by each client library’s reconnect backoff; default Socket.io is floored to match via `MIN_OFFLINE_MS`). 1.2M expected deliveries. CSR resumes 99.7% of disconnects cleanly via its pid + offset protocol; AnyCable replays per-stream history on every reconnect. CSR’s tail is slightly shorter at p99 in this in-memory setup; AnyCable’s edge is elsewhere (deploy resilience, horizontal scaling, memory efficiency, native whispers). [Methodology](https://github.com/anycable/nodejs-websocket-bench/blob/main/docs/methodology.md#question-1-delivery-under-jitter).
 
 ## What this breaks
 
@@ -298,10 +298,10 @@ Socket.io and uWS give you transport. AnyCable gives you the whole realtime fram
 | Feature | Default Socket.io | Socket.io + CSR | uWeb- Sockets.js | AnyCable OSS & Pro |
 | --- | --- | --- | --- | --- |
 | Reliable delivery | [No](https://socket.io/docs/v4/delivery-guarantees) | [Yes (opt-in)](https://socket.io/docs/v4/connection-state-recovery) | No | [Yes (default)](https://docs.anycable.io/anycable-go/durable_streams) |
-| Replay latency p99 | lost | ~122 s | lost | ~6 s |
-| Survives server restart | No | [Redis Streams](https://socket.io/docs/v4/redis-streams-adapter) / [Mongo](https://socket.io/docs/v4/mongo-adapter) | No | [NATS / Redis](https://docs.anycable.io/anycable-go/broker) |
+| Replay latency p99 | lost | ~4.6 s | lost | ~6.1 s |
+| Survives server restart | No | [Redis Streams](https://socket.io/docs/v4/redis-streams-adapter) / [Mongo](https://socket.io/docs/v4/mongo-adapter) | No | [NATS / Redis (Pro)](https://docs.anycable.io/anycable-go/broker) |
 | Multi-node setup | [Redis pub/sub](https://socket.io/docs/v4/redis-adapter) | Redis pub/sub incompat. | DIY (Redis) | [Any broker](https://docs.anycable.io/anycable-go/broker) |
-| No external broker required | Redis required | Redis Streams required | DIY | [Embedded NATS (Pro)](https://docs.anycable.io/anycable-go/embedded_nats) |
+| No external broker required | Redis required | Redis Streams required | DIY | [Embedded NATS](https://docs.anycable.io/anycable-go/embedded_nats) |
 | Deploy resilience | All drop | All drop | All drop | Connections survive |
 | Graceful drain on restart | None | None | None | [Configurable (slow-drain Pro)](https://docs.anycable.io/anycable-go/configuration) |
 | Presence tracking | DIY | DIY | DIY | [Built-in](https://docs.anycable.io/anycable-go/presence) |
@@ -310,7 +310,7 @@ Socket.io and uWS give you transport. AnyCable gives you the whole realtime fram
 | Binary wire format | Third-party plugin | Third-party plugin | DIY | [msgpack, protobuf (Pro)](https://docs.anycable.io/anycable-go/binary_formats) |
 | Monitoring | [Admin UI](https://socket.io/docs/v4/admin-ui/) | [Admin UI](https://socket.io/docs/v4/admin-ui/) | DIY | [Prometheus & StatsD](https://docs.anycable.io/anycable-go/instrumentation) |
 
-uWS fixes Socket.io's wire overhead. Everything beyond raw transport is still DIY. AnyCable OSS and Pro share every feature here; Pro differentiates on memory, embedded broker, and commercial support.
+uWS fixes Socket.io's wire overhead. Everything beyond raw transport is still DIY. AnyCable OSS and Pro share every row here except those marked Pro; Pro adds lower memory, a Redis- or Valkey-backed cluster with shared history and presence, and commercial support.
 
 ## Run AnyCable in your stack
 
@@ -336,11 +336,11 @@ How does AnyCable compare on performance?
 
 Four workloads on the same 32 vCPU / 32 GB Railway box, every option as a standalone WS service.
 
-**1M-connection idle:** uWS 1,018,366 / 5.45 GB. AnyCable Pro 822,037 / 14.8 GB (lightest with built-in replay). AnyCable OSS 821,877 / 28.3 GB. Socket.io caps around 100K (Node event loop saturates handshakes).
+**1M-connection idle:** uWS 1,018,366 / 5.45 GB. AnyCable Pro 822,037 / 14.8 GB (lightest with built-in replay). AnyCable OSS 821,877 / 28.3 GB. Socket.io caps at ~120K (Node event loop saturates handshakes).
 
 **10K reconnecting clients under WiFi jitter:** both replay protocols deliver 100%. CSR replay tail ~4.6 s p99; AnyCable ~6.1 s p99. At-most-once protocols lose proportional to the offline window: default Socket.io 84.6% delivered, uWS 87.0% delivered.
 
-**Broadcast throughput at 100 broadcasts/sec to 10K subs (40 parallel publishers):** all five sustain 100% delivery. AnyCable Pro leads on both floor (4 ms p50) and tail (12 ms p99). uWS lands at 18 ms p50 / 177 ms p99. Socket.io family bottlenecks at 1.4–2.5 s p99 because the single Node event loop serializes incoming broadcasts from 40 concurrent publishers; AnyCable Go fans this work across cores.
+**Broadcast throughput at 100 broadcasts/sec to 10K subs (40 parallel publishers):** all five sustain 100% delivery. AnyCable Pro leads on both floor (4 ms p50) and tail (12 ms p99). uWS lands at 18 ms p50 / 177 ms p99. Socket.io family bottlenecks at 1.4–2.5 s p99 because the single Node event loop serializes incoming broadcasts from 40 concurrent publishers; AnyCable-Go fans this work across cores.
 
 **Whispers (client-to-client at 2 Hz, 1K clients in 10 rooms):** AnyCable delivers 100% at 2 ms p50 / 13 ms p99, leading p50 vs uWS topics (5 ms / 14 ms). Socket.io rooms saturates at the WS server's emit path and drops ~40% of whispers. [Reproduce](https://github.com/anycable/nodejs-websocket-bench).
 
@@ -354,7 +354,7 @@ Yes. Message ordering and durable streams are exactly what token streaming needs
 
 What backends can use AnyCable?
 
-Any. Anycable-go is a standalone server with an HTTP broadcast API; your app pushes messages over plain HTTP. Node.js, Laravel, FastAPI, Django, Go, Elixir, anything that can issue an HTTP POST works. There is no language SDK requirement.
+Any. AnyCable-Go is a standalone server with an HTTP broadcast API; your app pushes messages over plain HTTP. Node.js, Laravel, FastAPI, Django, Go, Elixir, anything that can issue an HTTP POST works. There is no language SDK requirement.
 
 Can I self-host AnyCable for HIPAA / SOC2 compliance?
 
@@ -362,7 +362,7 @@ Yes. anycable-go runs entirely on your infrastructure: no data flows through thi
 
 Is AnyCable open source?
 
-Yes, MIT-licensed since 2017. [anycable/anycable](https://github.com/anycable/anycable) on GitHub. A commercial Pro tier adds broker features (long-term history, embedded NATS) and priority support.
+Yes, MIT-licensed since 2016. [anycable/anycable](https://github.com/anycable/anycable) on GitHub. A commercial Pro tier adds a Redis- or Valkey-backed cluster with shared history and presence, and priority support.
 
 Is there a managed (hosted) AnyCable?
 
@@ -378,11 +378,11 @@ Signed JWT tokens or signed stream names, issued by your application. AnyCable v
 
 What happens if AnyCable itself restarts?
 
-Less often than app deploys (you don't ship anycable-go on every code change), but it does happen: version upgrades, config changes, host reboots. The behavior depends on the broker. **With an external broker (NATS JetStream or Redis Streams)**, replay state survives the restart, so clients reconnect and resume from the last offset they saw. **With the default in-memory broker (or AnyCable Pro's embedded broker)**, replay state is lost on restart and clients fall back to “live from now,” meaning broadcasts during the brief restart window can be missed. For production, run multiple anycable-go instances behind a load balancer and a shared broker; restart one at a time during upgrades and clients seamlessly reconnect to the others.
+Less often than app deploys (you don't ship anycable-go on every code change), but it does happen: version upgrades, config changes, host reboots. The behavior depends on the broker. **With an external broker (NATS JetStream, or Redis Streams on Pro)**, replay state survives the restart, so clients reconnect and resume from the last offset they saw. **With the default in-memory broker**, replay state is lost on restart and clients fall back to “live from now,” meaning broadcasts during the brief restart window can be missed. For production, run multiple anycable-go instances behind a load balancer and a shared broker; restart one at a time during upgrades and clients seamlessly reconnect to the others.
 
 How do I run anycable-go in production?
 
-One Go binary. Docker images at [hub.docker.com/r/anycable/anycable-go](https://hub.docker.com/r/anycable/anycable-go) (and `anycable-go-pro` for Pro). Minimum to run: `docker run -p 8080:8080 anycable/anycable-go --broadcast_key=YOUR_SECRET`. Configurable via flags or `ANYCABLE_*` env vars. Health endpoint at `/health`, Prometheus metrics at `/metrics`. Graceful drain on `SIGTERM` (configurable via `--shutdown_timeout`) so rolling deploys don't drop connections. Behind a load balancer with sticky sessions for multi-instance setups. Helm chart and Fly/Railway templates linked from the [docs](https://docs.anycable.io/anycable-go/getting_started).
+One Go binary. Docker images at [hub.docker.com/r/anycable/anycable-go](https://hub.docker.com/r/anycable/anycable-go) (and `anycable-go-pro` for Pro). Minimum to run: `docker run -p 8080:8080 anycable/anycable-go --broadcast_key=YOUR_SECRET`. Configurable via flags or `ANYCABLE_*` env vars. Health endpoint at `/health`, Prometheus metrics at `/metrics`. Graceful drain on `SIGTERM` (configurable via `--shutdown_timeout`) so rolling deploys don't drop connections. Behind a load balancer with sticky sessions for multi-instance setups. Helm chart and Fly deployment guides linked from the [docs](https://docs.anycable.io/quickstart).
 
 ## Run AnyCable in your Node app
 

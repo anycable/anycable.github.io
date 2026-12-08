@@ -208,7 +208,7 @@ Open source
 -   **Space tech:** command and control for satellites
 -   **Group chat:** a self-hosted alternative to Slack and Discord
 
-[antiwork/gumroad Ruby · TypeScript ★ 9.7k](https://github.com/antiwork/gumroad) [inertiajs/inertia TypeScript · Vue · Svelte ★ 8.1k](https://inertiajs.com/docs/v3/data-props/live-props#action-cable) [chaskiq/chaskiq TypeScript · Ruby ★ 3.6k](https://github.com/chaskiq/chaskiq) [exercism/website Ruby · TypeScript ★ 547](https://github.com/exercism/website) [thewca/worldcubeassociation.org Ruby · JavaScript · TypeScript ★ 406](https://github.com/thewca/worldcubeassociation.org) [OpenC3/cosmos Ruby · Python ★ 251](https://github.com/OpenC3/cosmos) [sabha-co/sabha Ruby · JavaScript ★ 47](https://github.com/sabha-co/sabha) [Find more on GitHub →](https://github.com/search?q=%22adapter%3A+any_cable%22&type=code)
+[antiwork/gumroad Ruby · TypeScript ★ 10.3k](https://github.com/antiwork/gumroad) [inertiajs/inertia TypeScript · Vue · Svelte ★ 8.2k](https://inertiajs.com/docs/v3/data-props/live-props#action-cable) [chaskiq/chaskiq TypeScript · Ruby ★ 3.6k](https://github.com/chaskiq/chaskiq) [exercism/website Ruby · TypeScript ★ 552](https://github.com/exercism/website) [thewca/worldcubeassociation.org Ruby · JavaScript · TypeScript ★ 417](https://github.com/thewca/worldcubeassociation.org) [OpenC3/cosmos Ruby · Python ★ 274](https://github.com/OpenC3/cosmos) [sabha-co/sabha Ruby · JavaScript ★ 47](https://github.com/sabha-co/sabha) [Find more on GitHub →](https://github.com/search?q=%22adapter%3A+any_cable%22&type=code)
 
 Pricing
 
