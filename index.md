@@ -10,7 +10,7 @@ Features
 
 ## Why AnyCable?
 
-[How we measured: the 2026 benchmark and its open-source repo →](https://anycable.io/compare/nodejs-websocket)
+[How we measured: the 2026 benchmark and its open-source repo →](https://anycable.io/compare/nodejs-websocket/)
 
 ### Instant
 
@@ -301,7 +301,7 @@ MIT license
 | Apollo GraphQL protocol | No | Yes |
 | OCPP for EV chargers | No | Yes |
 | Support | GitHub issues | Dedicated Slack |
-| License | MIT | [Commercial EULA](https://anycable.io/eula) |
+| License | MIT | [Commercial EULA](https://anycable.io/eula/) |
 
 Full list in the [Pro docs](https://docs.anycable.io/pro).
 

@@ -66,7 +66,7 @@ Subject to the terms of this Agreement and payment of applicable fees, Licensor 
 
 (c) You agree that you are liable for any breach of this EULA by that third party.
 
-(d) Some components of the Software, such as open source components, may be available under the terms of free public licenses, such as version of The MIT License or GNU Lesser General Public Licenses. Public license terms and other notices for such components are available at [https://anycable.io/notice](https://anycable.io/notice). If the restrictions of this Agreement would conflict with the terms of a public license for a component of the Software, the restrictions of this Agreement do not apply to that component.
+(d) Some components of the Software, such as open source components, may be available under the terms of free public licenses, such as version of The MIT License or GNU Lesser General Public Licenses. Public license terms and other notices for such components are available at [https://anycable.io/notice](https://anycable.io/notice/). If the restrictions of this Agreement would conflict with the terms of a public license for a component of the Software, the restrictions of this Agreement do not apply to that component.
 
 ## 6\. Upgrades and Additional Copies of Software.
 
